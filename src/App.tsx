@@ -299,6 +299,7 @@ function AdminView() {
   const [defaultSvcId, setDefaultSvcId] = useState('');
   const [blockAt, setBlockAt] = useState('');
   const [adminError, setAdminError] = useState('');
+  const [copied, setCopied] = useState(false);
 
   async function refresh() {
     setAdminError('');
@@ -396,11 +397,24 @@ function AdminView() {
 
   return (
     <main className="mx-auto max-w-md p-6 space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <h1 className="text-2xl font-bold">Upcoming Queue</h1>
-        <a href="/" className="text-sm text-neutral-600 underline">
-          Booking page
-        </a>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={async () => {
+              await navigator.clipboard.writeText(window.location.origin + '/');
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2000);
+            }}
+            className="rounded-lg border border-neutral-300 px-2.5 py-1 text-xs font-medium"
+          >
+            {copied ? 'Copied!' : 'Copy link'}
+          </button>
+          <a href="/" className="text-sm text-neutral-600 underline">
+            Booking page
+          </a>
+        </div>
       </div>
 
       <form onSubmit={blockHour} className="flex gap-2">
